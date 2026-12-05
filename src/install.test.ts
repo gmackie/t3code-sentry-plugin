@@ -6,14 +6,18 @@ import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import manifest from "../t3-plugin.json";
 
-it("connects T3 to Sentry's hosted OAuth resource with a read grant", () => {
+it("connects T3 to Sentry's hosted OAuth resource with every scope it supports", () => {
   expect(manifest.mcpServer).toEqual({
     name: "sentry",
     transport: {
       type: "http",
       url: "https://mcp.sentry.dev/mcp",
       headers: [],
-      auth: { type: "oauth", scopes: ["org:read"] },
+      // scopes_supported by https://mcp.sentry.dev/.well-known/oauth-authorization-server
+      auth: {
+        type: "oauth",
+        scopes: ["org:read", "project:write", "team:write", "event:write", "alerts:write"],
+      },
     },
   });
   expect(manifest.contributes.panels).toEqual([]);
